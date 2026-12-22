@@ -2,7 +2,7 @@
 //! float samples, a frame of the file at a time.
 
 use ape_decoder::ApeDecoder;
-use popamp_plugin_api::{Stream, Tags};
+use popamp_plugin_api::{Stream, TrackMeta};
 use std::io::{Read, Seek};
 
 pub struct Track<R: Read + Seek> {
@@ -23,7 +23,7 @@ impl<R: Read + Seek> Track<R> {
         // A file without a tag, or with a broken one, still plays.
         let tag = decoder.read_tag().ok().flatten();
         let text = |v: Option<&str>| v.map(str::trim).filter(|v| !v.is_empty()).map(String::from);
-        let tags = Tags {
+        let tags = TrackMeta {
             title: text(tag.as_ref().and_then(|t| t.title())),
             artist: text(tag.as_ref().and_then(|t| t.artist())),
             album: text(tag.as_ref().and_then(|t| t.album())),
@@ -35,6 +35,7 @@ impl<R: Read + Seek> Track<R> {
             sample_rate: Some(info.sample_rate),
             channels: Some(info.channels),
             codec: Some("Monkey's Audio".into()),
+            ..TrackMeta::default()
         };
         let stream = Stream { rate: info.sample_rate, length_ms: Some(info.duration_ms), seekable: true, tags };
         Ok((Track { decoder, frame: 0, skip: 0 }, stream))

@@ -16,7 +16,7 @@ else.
 
 ## Install
 
-You need Popamp Plus, the build with plug-ins, 0.9.0 or newer. From
+You need Popamp Plus, the build with plug-ins, 1.6.0 or newer. From
 [apt.popamp.app](https://apt.popamp.app):
 
 ```sh
