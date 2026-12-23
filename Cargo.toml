@@ -16,7 +16,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 ape-decoder = "0.3"
 extism-pdk = "1.4"
-popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branch = "api-2" }
+popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branch = "main" }
 
 [profile.release]
 # It decodes while the track plays: fast beats small.
